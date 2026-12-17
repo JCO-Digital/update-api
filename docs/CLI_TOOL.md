@@ -101,7 +101,7 @@ go run ./cmd/jcore-register-plugin --dry-run ~/projects/jcore-example
 - Writing to a non-local API asks for confirmation; `--yes` skips it.
 - `--paid` registers a paid plugin with the secret from `$UPDATE_PLUGIN_SECRET` or `--secret-file`, or a random one that stays on the server.
 
-It ends with the setup it doesn't automate: the GitHub repo and its topic, secrets, the dist repo (only when `dist_deploy: true`) and branch rules.
+It ends with the setup it doesn't automate: the GitHub repo and its topic, secrets, the dist repo (only when `dist_deploy: true`) and branch rules. The repo must be public: the version's download URL is the GitHub release asset, which WordPress fetches without credentials, so a private repo makes every update fail with "Not Found".
 
 ## Listing Data
 
