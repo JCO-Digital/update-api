@@ -578,10 +578,14 @@ func printNextSteps(w io.Writer, info pluginInfo, api *url.URL, registered bool)
 	if !registered {
 		step("Run this again without --dry-run to register %s.", slug)
 	}
+	// Sites download the release zip straight from GitHub, without
+	// credentials: a private repo answers 404 and the update fails.
 	if info.Remote == "" {
-		step("Create the GitHub repo %s and push main: gh repo create %s --private --source %s --push", repo, repo, displayDir(info.Dir))
+		step("Create the public GitHub repo %s and push main: gh repo create %s --public --source %s --push\n"+
+			"       It must be public: sites download the release zip from GitHub without credentials.", repo, repo, displayDir(info.Dir))
 	} else {
-		step("GitHub repo: origin is %s. Make sure main is pushed.", info.Remote)
+		step("GitHub repo: origin is %s. Make sure main is pushed and the repo is public, or sites can't\n"+
+			"       download the release zip: gh repo view %s --json visibility", info.Remote, repo)
 	}
 	step("Add the GitHub topic jcore-plugin so `update-cli import` can rebuild it: gh repo edit %s --add-topic jcore-plugin", repo)
 	step("Repo secrets UPDATE_API_KEY, DIST_REPO_SSH_KEY and SLACK_BOT_TOKEN. Check for org-level ones first:\n"+
